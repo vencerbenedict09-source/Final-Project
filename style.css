@@ -1,0 +1,93 @@
+/* Shared black-and-white styles for every portfolio page. */
+:root {
+    --black: #171717;
+    --white: #ffffff;
+    --gray: #777777;
+    --line: #dedede;
+    --soft: #f3f3f3;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    color: var(--black);
+    background: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+.page-width { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.site-header {
+    min-height: 82px;
+    padding: 0 max(24px, calc((100vw - 1120px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+.wordmark { font-size: 24px; font-weight: 800; letter-spacing: -1.5px; }
+.wordmark span, .resume-heading h1 span { color: #888; }
+.site-nav { display: flex; align-items: center; gap: 32px; }
+.site-nav a { color: #555; font-size: 13px; transition: color 180ms ease; }
+.site-nav a:hover, .site-nav a.active { color: var(--black); }
+.site-nav a.active { font-weight: 700; }
+.menu-toggle { display: none; }
+.hero { min-height: 610px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 64px; padding-block: 72px; }
+.eyebrow { color: var(--gray); font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+.hero h1, .resume-heading h1 { margin: 18px 0; font-size: clamp(48px, 7vw, 78px); line-height: 1.04; letter-spacing: -4px; }
+.hero h1 span { color: #777; }
+.intro { max-width: 490px; color: #666; font-size: 16px; }
+.button-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.button { min-width: 148px; padding: 13px 18px; display: inline-flex; justify-content: space-between; gap: 18px; border: 1px solid var(--black); font-size: 13px; transition: background 180ms ease, color 180ms ease; }
+.button-dark { color: white; background: var(--black); }
+.button-dark:hover { color: var(--black); background: white; }
+.button-light:hover { color: white; background: var(--black); }
+.quick-links { display: flex; gap: 28px; margin-top: 35px; }
+.quick-links a, .home-note a, .text-link { font-size: 13px; font-weight: 700; }
+.quick-links a span, .home-note a span { margin-left: 5px; }
+.portrait-card { min-height: 390px; background: var(--soft); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.portrait-shape { width: 170px; height: 210px; margin-bottom: 22px; border-radius: 90px 90px 10px 10px; background: #dedede; display: grid; place-items: center; }
+.portrait-shape span { color: #a0a0a0; font-size: 44px; font-weight: 700; }
+.portrait-card p { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 2px; line-height: 1.5; }
+.portrait-card p span, .portrait-card small { color: var(--gray); }
+.portrait-card small { margin-top: 10px; font-size: 11px; }
+.home-note { padding: 28px 0; display: grid; grid-template-columns: .7fr 2fr 1fr; align-items: center; gap: 24px; border-top: 1px solid var(--line); }
+.home-note p { margin: 0; font-size: 15px; }
+.section-index { color: var(--gray); font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+.home-note a { justify-self: end; }
+.site-footer { padding-block: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--gray); font-size: 11px; }
+.resume-page { max-width: 900px; }
+.resume-heading { padding: 76px 0 48px; border-bottom: 1px solid var(--line); }
+.resume-heading h1 { margin-block: 12px; font-size: clamp(48px, 7vw, 68px); }
+.resume-heading > p:not(.eyebrow) { color: var(--gray); }
+.text-link { display: inline-block; margin-top: 10px; }
+.resume-section { padding: 28px 0; border-bottom: 1px solid var(--line); }
+.resume-section h2 { width: 220px; margin: 0; font-size: 15px; }
+.resume-section > p { max-width: 620px; margin: 12px 0 0; color: #555; }
+.skill-list { margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+.skill-list li { padding: 7px 13px; border: 1px solid var(--line); font-size: 13px; }
+.resume-row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; }
+.resume-row h3 { margin: 0; font-size: 16px; }
+.resume-row p { margin: 4px 0; color: #555; }
+.resume-row .muted { color: var(--gray); font-size: 13px; }
+.resume-reminder { margin: 25px 0 50px; padding: 15px; background: var(--soft); color: #555; font-size: 13px; }
+.placeholder-page { min-height: 65vh; padding-block: 100px; }
+.placeholder-page h1 { font-size: clamp(48px, 7vw, 72px); letter-spacing: -3px; }
+
+@media (max-width: 700px) {
+    .page-width { width: min(100% - 36px, 560px); }
+    .site-header { min-height: 70px; padding-inline: 18px; flex-wrap: wrap; }
+    .menu-toggle { display: block; padding: 8px 12px; border: 1px solid var(--line); background: white; font: inherit; font-size: 12px; }
+    .site-nav { display: none; width: 100%; padding: 8px 0 18px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .site-nav.open { display: flex; }
+    .hero { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding-block: 62px; }
+    .hero h1 { letter-spacing: -2.5px; }
+    .portrait-card { min-height: 320px; }
+    .portrait-shape { width: 135px; height: 165px; }
+    .home-note { grid-template-columns: 1fr; gap: 12px; padding-block: 22px; }
+    .home-note a { justify-self: start; }
+    .site-footer { gap: 8px; flex-direction: column; }
+    .resume-heading { padding-top: 55px; }
+    .resume-row { grid-template-columns: 1fr; gap: 10px; }
+}
