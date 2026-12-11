@@ -80,6 +80,7 @@ a { color: inherit; text-decoration: none; }
 .resume-photo img { display: block; width: 100%; max-width: 180px; height: 205px; margin: 0 auto 12px; border: 1px solid var(--line); border-radius: 12px; object-fit: cover; }
 .resume-photo figcaption { color: var(--gray); font-size: 11px; line-height: 1.5; }
 .resume-intro { margin: -6px 0 16px; color: var(--gray); font-size: 13px; }
+/* This wrapper lets wide resume tables scroll on small screens without shrinking the text. */
 .table-wrap { width: 100%; overflow-x: auto; }
 .resume-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
 .resume-table caption { padding: 0 0 10px; color: var(--gray); font-size: 12px; text-align: left; }
