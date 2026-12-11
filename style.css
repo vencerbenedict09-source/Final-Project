@@ -46,12 +46,9 @@ a { color: inherit; text-decoration: none; }
 .quick-links { display: flex; gap: 28px; margin-top: 35px; }
 .quick-links a, .home-note a, .text-link { font-size: 13px; font-weight: 700; }
 .quick-links a span, .home-note a span { margin-left: 5px; }
-.portrait-card { min-height: 390px; background: var(--soft); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.portrait-shape { width: 170px; height: 210px; margin-bottom: 22px; border-radius: 90px 90px 10px 10px; background: #dedede; display: grid; place-items: center; }
-.portrait-shape span { color: #a0a0a0; font-size: 44px; font-weight: 700; }
-.portrait-card p { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 2px; line-height: 1.5; }
-.portrait-card p span, .portrait-card small { color: var(--gray); }
-.portrait-card small { margin-top: 10px; font-size: 11px; }
+/* The Home photo keeps a square shape so the face is not stretched or squeezed. */
+.portrait-card { min-height: 390px; padding: 16px; background: var(--soft); display: flex; align-items: center; justify-content: center; }
+.home-portrait { display: block; width: min(100%, 390px); aspect-ratio: 1 / 1; border: 1px solid var(--line); border-radius: 18px; object-fit: cover; }
 .home-note { padding: 28px 0; display: grid; grid-template-columns: .7fr 2fr 1fr; align-items: center; gap: 24px; border-top: 1px solid var(--line); }
 .home-note p { margin: 0; font-size: 15px; }
 .section-index { color: var(--gray); font-size: 10px; font-weight: 700; letter-spacing: 1px; }
@@ -75,15 +72,13 @@ a { color: inherit; text-decoration: none; }
 .placeholder-page { min-height: 65vh; padding-block: 100px; }
 .placeholder-page h1 { font-size: clamp(48px, 7vw, 72px); letter-spacing: -3px; }
 
-/* Resume profile image and layout. The placeholder uses initials until a photo is added. */
+/* Resume profile layout and portrait sizing keep the photo clear and in proportion. */
 .resume-profile { display: grid; grid-template-columns: 1fr 210px; align-items: center; gap: 40px; }
 .resume-profile h2, .resume-section > h2 { margin: 0 0 14px; font-size: 17px; }
 .resume-profile p { max-width: 640px; margin: 0; color: #555; }
 .resume-photo { margin: 0; text-align: center; }
-.photo-placeholder { width: 180px; height: 205px; margin: 0 auto 12px; display: grid; place-items: center; background: var(--soft); border: 1px solid var(--line); }
-.photo-placeholder span { color: #999; font-size: 42px; font-weight: 700; }
+.resume-photo img { display: block; width: 100%; max-width: 180px; height: 205px; margin: 0 auto 12px; border: 1px solid var(--line); border-radius: 12px; object-fit: cover; }
 .resume-photo figcaption { color: var(--gray); font-size: 11px; line-height: 1.5; }
-.resume-photo code { color: var(--black); font-size: 10px; }
 .resume-intro { margin: -6px 0 16px; color: var(--gray); font-size: 13px; }
 .table-wrap { width: 100%; overflow-x: auto; }
 .resume-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
@@ -104,8 +99,8 @@ a { color: inherit; text-decoration: none; }
     .site-nav.open { display: flex; }
     .hero { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding-block: 62px; }
     .hero h1 { letter-spacing: -2.5px; }
-    .portrait-card { min-height: 320px; }
-    .portrait-shape { width: 135px; height: 165px; }
+    .portrait-card { min-height: auto; padding: 12px; }
+    .home-portrait { width: min(100%, 340px); }
     .home-note { grid-template-columns: 1fr; gap: 12px; padding-block: 22px; }
     .home-note a { justify-self: start; }
     .site-footer { gap: 8px; flex-direction: column; }
