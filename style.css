@@ -91,6 +91,49 @@ a { color: inherit; text-decoration: none; }
 .resume-list { margin: 0; padding-left: 20px; color: #555; }
 .resume-list li { margin: 7px 0; }
 
+/* Services use the same page width, colors, and spacing as the rest of the site. */
+.services-page { padding: 76px 0 56px; }
+.services-heading { max-width: 760px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+.services-heading h1 { margin: 14px 0; font-size: clamp(48px, 7vw, 68px); line-height: 1.05; letter-spacing: -4px; }
+.services-heading h1 span { color: #888; }
+.services-heading > p:last-child { max-width: 680px; margin: 0; color: #555; }
+
+/* A three-column grid gives each service enough room on larger screens. */
+.service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 32px 0 54px; }
+.service-card { padding: 24px; border: 1px solid var(--line); background: var(--white); transition: border-color 180ms ease, transform 180ms ease; }
+.service-card:hover { border-color: var(--black); transform: translateY(-3px); }
+.service-icon { width: 46px; height: 46px; margin-bottom: 20px; display: grid; place-items: center; color: var(--white); background: var(--black); font-size: 14px; font-weight: 700; }
+.service-card h2 { margin: 0 0 10px; font-size: 18px; line-height: 1.35; }
+.service-card p { margin: 0 0 14px; color: #555; font-size: 13px; }
+.service-card ul { margin: 0; padding-left: 18px; color: #555; font-size: 12px; }
+.service-card li { margin: 7px 0; }
+
+/* The dark contact panel separates the final call to action from the service cards. */
+.services-contact { padding: 34px; color: var(--white); background: var(--black); }
+.services-contact .eyebrow { color: #c6c6c6; }
+.services-contact h2 { margin: 6px 0 10px; font-size: 28px; }
+.services-contact > p:not(.eyebrow) { max-width: 620px; margin: 0 0 20px; color: #d0d0d0; font-size: 14px; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-link { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; color: var(--black); background: var(--white); font-size: 13px; font-weight: 700; transition: color 180ms ease, background 180ms ease; }
+.contact-link:hover { color: var(--white); background: #555; }
+.contact-icon { width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-size: 13px; line-height: 1; }
+
+/* About sections use a simple grid to make the personal story easy to scan. */
+.about-page { max-width: 1000px; padding: 76px 0 56px; }
+.about-heading { max-width: 760px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+.about-heading h1 { margin: 14px 0; font-size: clamp(48px, 7vw, 68px); line-height: 1.05; letter-spacing: -4px; }
+.about-heading h1 span { color: #888; }
+.about-heading > p:last-child { max-width: 660px; margin: 0; color: #555; }
+.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 32px 0; }
+.about-card { position: relative; min-height: 230px; padding: 26px; border: 1px solid var(--line); background: var(--white); }
+.about-card-wide { grid-column: span 2; min-height: auto; }
+.about-number { display: inline-block; margin-bottom: 12px; color: var(--gray); font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+.about-card h2 { margin: 0 0 12px; font-size: 20px; }
+.about-card p { max-width: 760px; margin: 0; color: #555; font-size: 14px; }
+.about-strengths { margin: 0 0 14px; padding-left: 18px; color: #555; font-size: 14px; }
+.about-strengths li { margin: 5px 0; }
+.about-home-link { margin: 4px 0 12px; }
+
 @media (max-width: 700px) {
     .page-width { width: min(100% - 36px, 560px); }
     .site-header { min-height: 70px; padding-inline: 18px; flex-wrap: wrap; }
@@ -110,4 +153,21 @@ a { color: inherit; text-decoration: none; }
     .resume-photo { justify-self: start; }
     .resume-table { min-width: 560px; }
     .experience-table { min-width: 720px; }
+    /* One service card per row keeps the text easy to read on a phone. */
+    .services-page { padding-top: 54px; }
+    .services-heading h1 { letter-spacing: -2.5px; }
+    .service-grid { grid-template-columns: 1fr; gap: 14px; margin: 24px 0 38px; }
+    .service-card { padding: 20px; }
+    .services-contact { padding: 26px 20px; }
+    /* Stack About story cards and contact buttons on narrow screens. */
+    .about-page { padding-top: 54px; }
+    .about-heading h1 { letter-spacing: -2.5px; }
+    .about-grid { grid-template-columns: 1fr; gap: 14px; margin: 24px 0; }
+    .about-card, .about-card-wide { grid-column: auto; min-height: auto; padding: 21px; }
+    .contact-links { flex-direction: column; align-items: flex-start; }
+}
+
+/* Two columns fit better on tablets and other medium-width screens. */
+@media (min-width: 701px) and (max-width: 950px) {
+    .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
