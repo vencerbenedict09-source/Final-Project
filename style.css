@@ -75,6 +75,27 @@ a { color: inherit; text-decoration: none; }
 .placeholder-page { min-height: 65vh; padding-block: 100px; }
 .placeholder-page h1 { font-size: clamp(48px, 7vw, 72px); letter-spacing: -3px; }
 
+/* Resume profile image and layout. The placeholder uses initials until a photo is added. */
+.resume-profile { display: grid; grid-template-columns: 1fr 210px; align-items: center; gap: 40px; }
+.resume-profile h2, .resume-section > h2 { margin: 0 0 14px; font-size: 17px; }
+.resume-profile p { max-width: 640px; margin: 0; color: #555; }
+.resume-photo { margin: 0; text-align: center; }
+.photo-placeholder { width: 180px; height: 205px; margin: 0 auto 12px; display: grid; place-items: center; background: var(--soft); border: 1px solid var(--line); }
+.photo-placeholder span { color: #999; font-size: 42px; font-weight: 700; }
+.resume-photo figcaption { color: var(--gray); font-size: 11px; line-height: 1.5; }
+.resume-photo code { color: var(--black); font-size: 10px; }
+.resume-intro { margin: -6px 0 16px; color: var(--gray); font-size: 13px; }
+.table-wrap { width: 100%; overflow-x: auto; }
+.resume-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+.resume-table caption { padding: 0 0 10px; color: var(--gray); font-size: 12px; text-align: left; }
+.resume-table th, .resume-table td { min-width: 130px; padding: 12px 14px; border: 1px solid var(--line); vertical-align: top; }
+.resume-table thead th { color: white; background: var(--black); font-size: 11px; letter-spacing: .4px; }
+.resume-table tbody th { font-weight: 700; }
+.resume-table tbody tr:nth-child(even) { background: #fafafa; }
+.resume-table .detail-needed { color: #666; font-style: italic; }
+.resume-list { margin: 0; padding-left: 20px; color: #555; }
+.resume-list li { margin: 7px 0; }
+
 @media (max-width: 700px) {
     .page-width { width: min(100% - 36px, 560px); }
     .site-header { min-height: 70px; padding-inline: 18px; flex-wrap: wrap; }
@@ -90,4 +111,8 @@ a { color: inherit; text-decoration: none; }
     .site-footer { gap: 8px; flex-direction: column; }
     .resume-heading { padding-top: 55px; }
     .resume-row { grid-template-columns: 1fr; gap: 10px; }
+    .resume-profile { grid-template-columns: 1fr; gap: 26px; }
+    .resume-photo { justify-self: start; }
+    .resume-table { min-width: 560px; }
+    .experience-table { min-width: 720px; }
 }

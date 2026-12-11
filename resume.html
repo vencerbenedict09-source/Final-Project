@@ -13,42 +13,120 @@
         <a class="wordmark" href="home.html">BV<span>.</span></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
         <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
-            <a href="home.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="works.html">Works</a><a class="active" href="resume.html">Resume</a>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="works.html">Works</a>
+            <a class="active" href="resume.html" aria-current="page">Resume</a>
         </nav>
     </header>
+
     <main class="page-width resume-page">
-        <section class="resume-heading">
+        <section class="resume-heading" aria-labelledby="resume-title">
             <p class="eyebrow">BACKGROUND &amp; EXPERIENCE</p>
-            <h1>Resume<span>.</span></h1>
-            <p>A snapshot of my education, skills, and experience.</p>
+            <h1 id="resume-title">Resume<span>.</span></h1>
+            <p>My education, skills, and professional experience.</p>
             <a class="text-link" href="home.html">&#8592; Back to home</a>
         </section>
-        <section class="resume-section">
-            <h2>Professional profile</h2>
-            <p>I am a Software Development student at Bow Valley College. I am developing my programming knowledge and practical skills through my studies.</p>
+
+        <section class="resume-profile resume-section" aria-labelledby="profile-heading">
+            <div>
+                <h2 id="profile-heading">Professional profile</h2>
+                <p>I am a Software Development student at Bow Valley College in Calgary, Alberta. I am building foundational skills in web development, programming, databases, and GitHub through my studies and academic coursework. My background also includes customer service, reception, hotel front office, and delivery roles.</p>
+            </div>
+            <!-- Replace this photo placeholder with your own portrait when it is available. -->
+            <figure class="resume-photo">
+                <div class="photo-placeholder" role="img" aria-label="Profile photo placeholder with the initials BV">
+                    <span aria-hidden="true">BV</span>
+                </div>
+                <figcaption>Profile photo placeholder<br>Add <code>images/benedict-vencer.jpg</code> to use your photo.</figcaption>
+            </figure>
         </section>
-        <section class="resume-section">
-            <h2>Technical skills</h2>
-            <ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>C++</li><li>SQL</li></ul>
+
+        <section class="resume-section" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Technical skills</h2>
+            <p class="resume-intro">Foundational / beginner level. Update the level as your experience grows.</p>
+            <div class="table-wrap">
+                <table class="resume-table">
+                    <caption>Technical skills and current level</caption>
+                    <thead><tr><th scope="col">Skill</th><th scope="col">Level</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">HTML5</th><td>Beginner / foundational</td></tr>
+                        <tr><th scope="row">CSS</th><td>Beginner / foundational</td></tr>
+                        <tr><th scope="row">JavaScript</th><td>Beginner / foundational</td></tr>
+                        <tr><th scope="row">C++</th><td>Beginner / foundational</td></tr>
+                        <tr><th scope="row">SQL</th><td>Beginner / foundational</td></tr>
+                        <tr><th scope="row">Microsoft Office</th><td>Foundational</td></tr>
+                        <tr><th scope="row">GitHub</th><td>Foundational</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
-        <section class="resume-section resume-row">
-            <h2>Education</h2>
-            <div><h3>Bow Valley College</h3><p>Software Development program</p><p class="muted">Add attendance dates or expected completion date</p></div>
+
+        <section class="resume-section" aria-labelledby="education-heading">
+            <h2 id="education-heading">Education &amp; qualifications</h2>
+            <div class="table-wrap">
+                <table class="resume-table">
+                    <caption>Education and professional qualification</caption>
+                    <thead><tr><th scope="col">Program or qualification</th><th scope="col">Institution / location</th><th scope="col">Dates</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Software Development</th><td>Bow Valley College, Calgary, Alberta</td><td class="detail-needed">Add attendance dates or expected completion</td></tr>
+                        <tr><th scope="row">Diploma in Agro-food Professional Studies</th><td>Italy <span class="detail-needed">(add institution and city)</span></td><td class="detail-needed">Add dates</td></tr>
+                        <tr><th scope="row">Professional qualification certificate</th><td class="detail-needed">Add certificate title and issuing institution</td><td class="detail-needed">Add date</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
-        <section class="resume-section resume-row">
-            <h2>Employment</h2>
-            <div><h3>Previous employment</h3><p class="muted">Add your job title, employer, dates, and responsibilities.</p></div>
+
+        <section class="resume-section" aria-labelledby="academic-heading">
+            <h2 id="academic-heading">Academic web development</h2>
+            <ul class="resume-list">
+                <li>Classroom HTML and CSS exercises.</li>
+                <li>Academic GitHub coursework.</li>
+            </ul>
         </section>
-        <section class="resume-section resume-row">
-            <h2>Strengths</h2>
-            <div><p class="muted">Add strengths you would like to highlight.</p></div>
+
+        <section class="resume-section" aria-labelledby="experience-heading">
+            <h2 id="experience-heading">Professional experience</h2>
+            <div class="table-wrap">
+                <table class="resume-table experience-table">
+                    <caption>Employment history. Add the dates and locations from your resume.</caption>
+                    <thead><tr><th scope="col">Position</th><th scope="col">Employer</th><th scope="col">Dates</th><th scope="col">Location</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Amazon Delivery Driver Associate</th><td>Amazon</td><td class="detail-needed">Add dates</td><td class="detail-needed">Add location</td></tr>
+                        <tr><th scope="row">Night Auditor – Front Office</th><td class="detail-needed">Add employer</td><td class="detail-needed">Add dates</td><td class="detail-needed">Add location</td></tr>
+                        <tr><th scope="row">Receptionist</th><td>Casa Camper</td><td class="detail-needed">Add dates</td><td class="detail-needed">Add location</td></tr>
+                        <tr><th scope="row">Receptionist</th><td>Hotel Mercure Argentario Filippo II</td><td class="detail-needed">Add dates</td><td class="detail-needed">Add location</td></tr>
+                        <tr><th scope="row">Sales Associate Intern</th><td>Do You Bike</td><td class="detail-needed">Add dates</td><td class="detail-needed">Add location</td></tr>
+                        <tr><th scope="row">Receptionist Intern</th><td>Idea Hotel</td><td class="detail-needed">Add dates</td><td class="detail-needed">Add location</td></tr>
+                        <tr><th scope="row">Receptionist</th><td>Hotel Mercure Sunbay Park Hotel</td><td class="detail-needed">Add dates</td><td class="detail-needed">Add location</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
-        <section class="resume-section resume-row">
-            <h2>Languages</h2>
-            <div><p class="muted">Add the languages you speak and your proficiency level.</p></div>
+
+        <section class="resume-section" aria-labelledby="languages-heading">
+            <h2 id="languages-heading">Languages</h2>
+            <div class="table-wrap">
+                <table class="resume-table">
+                    <caption>Language proficiency</caption>
+                    <thead><tr><th scope="col">Language</th><th scope="col">Proficiency</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Tagalog</th><td>Native</td></tr>
+                        <tr><th scope="row">Italian</th><td>C1</td></tr>
+                        <tr><th scope="row">English</th><td>C1 reading and listening; B2 speaking</td></tr>
+                        <tr><th scope="row">Spanish</th><td>A2–B1</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
-        <p class="resume-reminder">Update the highlighted prompts with your own details before sharing this resume.</p>
+
+        <p class="resume-reminder">Replace the “Add …” prompts with the dates, locations, and qualification details from your resume before sharing this page.</p>
     </main>
-    <footer class="site-footer page-width"><span>&copy; <span class="current-year">2026</span> Benedict Vencer</span><span>Portfolio &middot; Bow Valley College</span></footer>
+
+    <footer class="site-footer page-width">
+        <span>&copy; <span class="current-year">2026</span> Benedict Vencer</span>
+        <span>Portfolio &middot; Bow Valley College</span>
+    </footer>
 </body>
 </html>
