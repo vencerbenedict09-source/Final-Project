@@ -44,15 +44,18 @@ const age = 20;
 const isLearning = true;</code></pre></article>
                 <article class="guide-card"><h3>4. Arithmetic operators</h3><p>Operators do calculations, such as addition, subtraction, multiplication, and division.</p><pre><code>const total = 4 + 3;
 const half = total / 2;</code></pre></article>
-                <article class="guide-card"><h3>5. Template strings</h3><p>Backticks let a string include a variable with <code>${...}</code>.</p><pre><code>const greeting = `Hello, ${name}!`;</code></pre></article>
-                <article class="guide-card"><h3>6. Comparisons</h3><p>Comparison operators check values and return <code>true</code> or <code>false</code>.</p><pre><code>const isAdult = age &gt;= 18;</code></pre></article>
+                <article class="guide-card"><h3>5. Template strings</h3><p>Backticks let a string include a variable with <code>${...}</code>.</p><pre><code>const name = "Sam";
+const greeting = `Hello, ${name}!`;</code></pre></article>
+                <article class="guide-card"><h3>6. Comparisons</h3><p>Comparison operators check values and return <code>true</code> or <code>false</code>.</p><pre><code>const age = 20;
+const isAdult = age &gt;= 18;</code></pre></article>
             </div>
         </section>
 
         <section class="guide-section" aria-labelledby="js-logic-heading">
             <h2 id="js-logic-heading">Decisions and repeated steps</h2>
             <div class="guide-grid">
-                <article class="guide-card"><h3>7. if and else</h3><p>Use a condition to choose between different actions.</p><pre><code>if (score &gt;= 50) {
+                <article class="guide-card"><h3>7. if and else</h3><p>Use a condition to choose between different actions.</p><pre><code>const score = 60;
+if (score &gt;= 50) {
   console.log("Passed");
 } else {
   console.log("Keep practicing");
@@ -71,7 +74,9 @@ if (score &gt;= 80) {
 while (count &lt; 3) {
   count++;
 }</code></pre></article>
-                <article class="guide-card"><h3>11. Logical operators</h3><p><code>&amp;&amp;</code> means both conditions are true; <code>||</code> means at least one is true.</p><pre><code>if (age &gt;= 18 &amp;&amp; hasId) {
+                <article class="guide-card"><h3>11. Logical operators</h3><p><code>&amp;&amp;</code> means both conditions are true; <code>||</code> means at least one is true.</p><pre><code>const age = 20;
+const hasId = true;
+if (age &gt;= 18 &amp;&amp; hasId) {
   console.log("Access allowed");
 }</code></pre></article>
                 <article class="guide-card"><h3>12. Array loop</h3><p><code>forEach</code> runs a function once for every item in an array.</p><pre><code>const topics = ["HTML", "CSS"];
@@ -92,13 +97,15 @@ topics.forEach(function (topic) {
 }</code></pre></article>
                 <article class="guide-card"><h3>15. Array</h3><p>An array stores an ordered list. Its first item is at index zero.</p><pre><code>const colors = ["black", "white"];
 const firstColor = colors[0];</code></pre></article>
-                <article class="guide-card"><h3>16. Array length and push</h3><p><code>length</code> counts items. <code>push</code> adds an item to the end.</p><pre><code>colors.push("gray");
+                <article class="guide-card"><h3>16. Array length and push</h3><p><code>length</code> counts items. <code>push</code> adds an item to the end.</p><pre><code>const colors = ["black", "white"];
+colors.push("gray");
 const numberOfColors = colors.length;</code></pre></article>
                 <article class="guide-card"><h3>17. Object</h3><p>An object stores related information as named properties.</p><pre><code>const course = {
   name: "Software Development",
   level: "beginner"
 };</code></pre></article>
-                <article class="guide-card"><h3>18. Object property</h3><p>Use dot notation to read a property from an object.</p><pre><code>console.log(course.name);</code></pre></article>
+                <article class="guide-card"><h3>18. Object property</h3><p>Use dot notation to read a property from an object.</p><pre><code>const course = { name: "Software Development" };
+console.log(course.name);</code></pre></article>
             </div>
         </section>
 
@@ -106,12 +113,23 @@ const numberOfColors = colors.length;</code></pre></article>
             <h2 id="js-page-heading">Working with a web page</h2>
             <div class="guide-grid">
                 <article class="guide-card"><h3>19. querySelector</h3><p>Selects the first element that matches a CSS selector.</p><pre><code>const title = document.querySelector("h1");</code></pre></article>
-                <article class="guide-card"><h3>20. textContent</h3><p>Reads or changes the plain text inside an element.</p><pre><code>title.textContent = "A new title";</code></pre></article>
-                <article class="guide-card"><h3>21. addEventListener</h3><p>Runs a function when an event, such as a click, happens.</p><pre><code>button.addEventListener("click", function () {
-  message.textContent = "Clicked!";
-});</code></pre></article>
-                <article class="guide-card"><h3>22. classList</h3><p>Lets JavaScript add, remove, or toggle a CSS class on an element.</p><pre><code>card.classList.toggle("highlight");</code></pre></article>
-                <article class="guide-card"><h3>23. Array includes</h3><p><code>includes</code> checks whether an array has a certain value.</p><pre><code>const hasHTML = topics.includes("HTML");</code></pre></article>
+                <article class="guide-card"><h3>20. textContent</h3><p>Reads or changes the plain text inside an element.</p><pre><code>const title = document.querySelector("h1");
+if (title) {
+  title.textContent = "A new title";
+}</code></pre></article>
+                <article class="guide-card"><h3>21. addEventListener</h3><p>Runs a function when an event, such as a click, happens. The button and message elements must also exist in the HTML.</p><pre><code>const button = document.querySelector("#example-button");
+const message = document.querySelector("#example-message");
+if (button &amp;&amp; message) {
+  button.addEventListener("click", function () {
+    message.textContent = "Clicked!";
+  });
+}</code></pre></article>
+                <article class="guide-card"><h3>22. classList</h3><p>Lets JavaScript add, remove, or toggle a CSS class on an element.</p><pre><code>const card = document.querySelector(".guide-card");
+if (card) {
+  card.classList.toggle("highlighted");
+}</code></pre></article>
+                <article class="guide-card"><h3>23. Array includes</h3><p><code>includes</code> checks whether an array has a certain value.</p><pre><code>const topics = ["HTML", "CSS"];
+const hasHTML = topics.includes("HTML");</code></pre></article>
                 <article class="guide-card"><h3>24. Comments</h3><p>Comments help explain code to a person reading it.</p><pre><code>// This is a one-line comment</code></pre></article>
             </div>
         </section>
