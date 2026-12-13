@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beginner-friendly JavaScript learning reference by Benedict Vencer.">
+    <title>JavaScript Cheat Sheet | Benedict Vencer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="index.html">BV<span>.</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+        <!-- These links connect the learning guide with the rest of the portfolio. -->
+        <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="works.html">Works</a>
+            <a href="resume.html">Resume</a>
+            <a href="html-cheatsheet.html">HTML Guide</a>
+            <a class="active" href="javascript-cheatsheet.html" aria-current="page">JavaScript Guide</a>
+        </nav>
+    </header>
+
+    <!-- The introduction explains that these examples are for beginner practice. -->
+    <main class="page-width guide-page">
+        <section class="guide-heading" aria-labelledby="javascript-guide-title">
+            <p class="eyebrow">BEGINNER LEARNING REFERENCE</p>
+            <h1 id="javascript-guide-title">JavaScript Cheat Sheet<span>.</span></h1>
+            <p>JavaScript can respond to actions and update a web page. These small examples cover fundamentals for my ongoing practice.</p>
+        </section>
+
+        <!-- These short examples group JavaScript basics by topic. -->
+        <section class="guide-section" aria-labelledby="js-basics-heading">
+            <h2 id="js-basics-heading">Values and variables</h2>
+            <div class="guide-grid">
+                <article class="guide-card"><h3>1. const</h3><p>Use <code>const</code> for a variable that will not be assigned a new value.</p><pre><code>const studentName = "Benedict";</code></pre></article>
+                <article class="guide-card"><h3>2. let</h3><p>Use <code>let</code> when the variable needs to hold a different value later.</p><pre><code>let score = 0;
+score = score + 1;</code></pre></article>
+                <article class="guide-card"><h3>3. Data types</h3><p>Strings, numbers, booleans, and arrays are common kinds of JavaScript values.</p><pre><code>const name = "Sam";
+const age = 20;
+const isLearning = true;</code></pre></article>
+                <article class="guide-card"><h3>4. Arithmetic operators</h3><p>Operators do calculations, such as addition, subtraction, multiplication, and division.</p><pre><code>const total = 4 + 3;
+const half = total / 2;</code></pre></article>
+                <article class="guide-card"><h3>5. Template strings</h3><p>Backticks let a string include a variable with <code>${...}</code>.</p><pre><code>const greeting = `Hello, ${name}!`;</code></pre></article>
+                <article class="guide-card"><h3>6. Comparisons</h3><p>Comparison operators check values and return <code>true</code> or <code>false</code>.</p><pre><code>const isAdult = age &gt;= 18;</code></pre></article>
+            </div>
+        </section>
+
+        <section class="guide-section" aria-labelledby="js-logic-heading">
+            <h2 id="js-logic-heading">Decisions and repeated steps</h2>
+            <div class="guide-grid">
+                <article class="guide-card"><h3>7. if and else</h3><p>Use a condition to choose between different actions.</p><pre><code>if (score &gt;= 50) {
+  console.log("Passed");
+} else {
+  console.log("Keep practicing");
+}</code></pre></article>
+                <article class="guide-card"><h3>8. else if</h3><p>Check another condition when the first condition is false.</p><pre><code>const score = 75;
+let result = "Keep practicing";
+if (score &gt;= 80) {
+  result = "Great";
+} else if (score &gt;= 50) {
+  result = "Passed";
+}</code></pre></article>
+                <article class="guide-card"><h3>9. for loop</h3><p>A <code>for</code> loop repeats while its condition is true. This example counts three times.</p><pre><code>for (let count = 1; count &lt;= 3; count++) {
+  console.log(count);
+}</code></pre></article>
+                <article class="guide-card"><h3>10. while loop</h3><p>A <code>while</code> loop repeats until its condition becomes false.</p><pre><code>let count = 0;
+while (count &lt; 3) {
+  count++;
+}</code></pre></article>
+                <article class="guide-card"><h3>11. Logical operators</h3><p><code>&amp;&amp;</code> means both conditions are true; <code>||</code> means at least one is true.</p><pre><code>if (age &gt;= 18 &amp;&amp; hasId) {
+  console.log("Access allowed");
+}</code></pre></article>
+                <article class="guide-card"><h3>12. Array loop</h3><p><code>forEach</code> runs a function once for every item in an array.</p><pre><code>const topics = ["HTML", "CSS"];
+topics.forEach(function (topic) {
+  console.log(topic);
+});</code></pre></article>
+            </div>
+        </section>
+
+        <section class="guide-section" aria-labelledby="js-data-heading">
+            <h2 id="js-data-heading">Functions and collections</h2>
+            <div class="guide-grid">
+                <article class="guide-card"><h3>13. Function</h3><p>A function is a named set of instructions that can be called when needed.</p><pre><code>function sayHello() {
+  return "Hello!";
+}</code></pre></article>
+                <article class="guide-card"><h3>14. Parameters and return</h3><p>Parameters receive information. <code>return</code> sends a result back.</p><pre><code>function add(first, second) {
+  return first + second;
+}</code></pre></article>
+                <article class="guide-card"><h3>15. Array</h3><p>An array stores an ordered list. Its first item is at index zero.</p><pre><code>const colors = ["black", "white"];
+const firstColor = colors[0];</code></pre></article>
+                <article class="guide-card"><h3>16. Array length and push</h3><p><code>length</code> counts items. <code>push</code> adds an item to the end.</p><pre><code>colors.push("gray");
+const numberOfColors = colors.length;</code></pre></article>
+                <article class="guide-card"><h3>17. Object</h3><p>An object stores related information as named properties.</p><pre><code>const course = {
+  name: "Software Development",
+  level: "beginner"
+};</code></pre></article>
+                <article class="guide-card"><h3>18. Object property</h3><p>Use dot notation to read a property from an object.</p><pre><code>console.log(course.name);</code></pre></article>
+            </div>
+        </section>
+
+        <section class="guide-section" aria-labelledby="js-page-heading">
+            <h2 id="js-page-heading">Working with a web page</h2>
+            <div class="guide-grid">
+                <article class="guide-card"><h3>19. querySelector</h3><p>Selects the first element that matches a CSS selector.</p><pre><code>const title = document.querySelector("h1");</code></pre></article>
+                <article class="guide-card"><h3>20. textContent</h3><p>Reads or changes the plain text inside an element.</p><pre><code>title.textContent = "A new title";</code></pre></article>
+                <article class="guide-card"><h3>21. addEventListener</h3><p>Runs a function when an event, such as a click, happens.</p><pre><code>button.addEventListener("click", function () {
+  message.textContent = "Clicked!";
+});</code></pre></article>
+                <article class="guide-card"><h3>22. classList</h3><p>Lets JavaScript add, remove, or toggle a CSS class on an element.</p><pre><code>card.classList.toggle("highlight");</code></pre></article>
+                <article class="guide-card"><h3>23. Array includes</h3><p><code>includes</code> checks whether an array has a certain value.</p><pre><code>const hasHTML = topics.includes("HTML");</code></pre></article>
+                <article class="guide-card"><h3>24. Comments</h3><p>Comments help explain code to a person reading it.</p><pre><code>// This is a one-line comment</code></pre></article>
+            </div>
+        </section>
+
+        <!-- These small demonstrations let a visitor try a click and a basic condition. -->
+        <section class="guide-section demo-section" aria-labelledby="js-demo-heading">
+            <h2 id="js-demo-heading">Try a small interaction</h2>
+            <div class="demo-grid">
+                <div class="guide-card demo-card">
+                    <h3>Personal greeting</h3>
+                    <label for="greeting-name">Enter a name</label>
+                    <div class="demo-controls">
+                        <input id="greeting-name" type="text" placeholder="Your name">
+                        <button class="button button-dark" id="greeting-button" type="button">Show greeting</button>
+                    </div>
+                    <p class="demo-output" id="greeting-output" aria-live="polite">Your greeting will appear here.</p>
+                </div>
+                <div class="guide-card demo-card">
+                    <h3>Simple score check</h3>
+                    <label for="score-input">Enter a score from 0 to 100</label>
+                    <div class="demo-controls">
+                        <input id="score-input" type="number" min="0" max="100" placeholder="For example, 75">
+                        <button class="button button-dark" id="score-button" type="button">Check score</button>
+                    </div>
+                    <p class="demo-output" id="score-output" aria-live="polite">Enter a number to see the result.</p>
+                </div>
+            </div>
+        </section>
+
+        <a class="text-link guide-home-link" href="index.html">&larr; Back to home</a>
+    </main>
+
+    <footer class="site-footer page-width">
+        <span>&copy; <span class="current-year">2026</span> Benedict Vencer</span>
+        <span>Portfolio &middot; Bow Valley College</span>
+    </footer>
+</body>
+</html>

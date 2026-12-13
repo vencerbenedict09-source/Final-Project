@@ -68,7 +68,6 @@ a { color: inherit; text-decoration: none; }
 .resume-row h3 { margin: 0; font-size: 16px; }
 .resume-row p { margin: 4px 0; color: #555; }
 .resume-row .muted { color: var(--gray); font-size: 13px; }
-.resume-reminder { margin: 25px 0 50px; padding: 15px; background: var(--soft); color: #555; font-size: 13px; }
 .placeholder-page { min-height: 65vh; padding-block: 100px; }
 .placeholder-page h1 { font-size: clamp(48px, 7vw, 72px); letter-spacing: -3px; }
 
@@ -135,6 +134,48 @@ a { color: inherit; text-decoration: none; }
 .about-strengths li { margin: 5px 0; }
 .about-home-link { margin: 4px 0 12px; }
 
+/* Works page cards use the same black-and-white borders and spacing as the portfolio. */
+.works-page { max-width: 1000px; padding: 76px 0 56px; }
+.works-heading { max-width: 760px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+.works-heading h1 { margin: 14px 0; font-size: clamp(48px, 7vw, 68px); line-height: 1.05; letter-spacing: -4px; }
+.works-heading h1 span { color: #888; }
+.works-heading > p:last-child { max-width: 680px; margin: 0; color: #555; }
+.project-list { display: grid; grid-template-columns: minmax(0, 760px); margin: 32px 0; }
+.project-card { padding: 28px; border: 1px solid var(--line); background: var(--white); }
+.project-icon { width: 48px; height: 48px; margin-bottom: 18px; display: grid; place-items: center; color: var(--white); background: var(--black); font-size: 14px; font-weight: 700; }
+.project-type { margin: 0 0 8px; color: var(--gray); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
+.project-card h2 { margin: 0 0 12px; font-size: 22px; }
+.project-description { max-width: 640px; margin: 0 0 22px; color: #555; font-size: 14px; }
+.project-card h3 { margin: 0 0 10px; font-size: 13px; }
+.project-technologies { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.project-technologies li { padding: 5px 10px; border: 1px solid var(--line); color: #555; font-size: 12px; }
+.project-link { display: inline-flex; gap: 10px; padding: 10px 14px; color: var(--white); background: var(--black); font-size: 13px; font-weight: 700; transition: color 180ms ease, background 180ms ease; }
+.project-link:hover { color: var(--black); background: var(--soft); }
+.works-home-link { margin: 4px 0 12px; }
+
+/* The cheat sheets use simple cards so each topic and example is easy to scan. */
+.guide-page { max-width: 1000px; padding: 76px 0 56px; }
+.guide-heading { max-width: 800px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+.guide-heading h1 { margin: 14px 0; font-size: clamp(42px, 6vw, 66px); line-height: 1.08; letter-spacing: -3px; }
+.guide-heading h1 span { color: #888; }
+.guide-heading > p:last-child { max-width: 720px; margin: 0; color: #555; }
+.guide-section { padding: 30px 0; border-bottom: 1px solid var(--line); }
+.guide-section > h2 { margin: 0 0 18px; font-size: 20px; }
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.guide-card { min-width: 0; padding: 20px; border: 1px solid var(--line); background: var(--white); }
+.guide-card h3 { margin: 0 0 8px; font-size: 15px; }
+.guide-card p { margin: 0 0 12px; color: #555; font-size: 13px; }
+.guide-card pre { max-width: 100%; margin: 0; padding: 12px; overflow-x: auto; color: var(--black); background: var(--soft); font: 12px/1.6 Consolas, "Courier New", monospace; white-space: pre; }
+.guide-card code { font-family: Consolas, "Courier New", monospace; }
+.guide-card p code { padding: 1px 4px; background: var(--soft); }
+.guide-home-link { margin-top: 24px; }
+.demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.demo-card label { display: block; margin-bottom: 8px; color: #555; font-size: 13px; }
+.demo-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo-controls input { min-width: 0; flex: 1 1 150px; padding: 10px 12px; border: 1px solid var(--line); font: inherit; font-size: 13px; }
+.demo-controls .button { min-width: auto; cursor: pointer; }
+.demo-output { min-height: 26px; margin: 12px 0 0 !important; color: var(--black) !important; font-weight: 700; }
+
 @media (max-width: 700px) {
     .page-width { width: min(100% - 36px, 560px); }
     .site-header { min-height: 70px; padding-inline: 18px; flex-wrap: wrap; }
@@ -166,9 +207,24 @@ a { color: inherit; text-decoration: none; }
     .about-grid { grid-template-columns: 1fr; gap: 14px; margin: 24px 0; }
     .about-card, .about-card-wide { grid-column: auto; min-height: auto; padding: 21px; }
     .contact-links { flex-direction: column; align-items: flex-start; }
+    /* Narrow project cards and heading text to fit comfortably on phones. */
+    .works-page { padding-top: 54px; }
+    .works-heading h1 { letter-spacing: -2.5px; }
+    .project-list { grid-template-columns: minmax(0, 1fr); margin: 24px 0; }
+    .project-card { padding: 21px; }
+    /* One topic per row gives the code examples room on small screens. */
+    .guide-page { padding-top: 54px; }
+    .guide-heading h1 { letter-spacing: -2px; }
+    .guide-grid, .demo-grid { grid-template-columns: 1fr; }
+    .guide-card { padding: 18px; }
+    .demo-controls { align-items: stretch; flex-direction: column; }
+    .demo-controls .button { justify-content: center; }
 }
 
 /* Two columns fit better on tablets and other medium-width screens. */
 @media (min-width: 701px) and (max-width: 950px) {
+    .site-nav { gap: 16px; }
+    .site-nav a { font-size: 12px; }
     .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

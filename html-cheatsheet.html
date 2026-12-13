@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beginner-friendly HTML learning reference by Benedict Vencer.">
+    <title>HTML Cheat Sheet | Benedict Vencer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="index.html">BV<span>.</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+        <!-- These links connect the learning guide with the rest of the portfolio. -->
+        <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="works.html">Works</a>
+            <a href="resume.html">Resume</a>
+            <a class="active" href="html-cheatsheet.html" aria-current="page">HTML Guide</a>
+            <a href="javascript-cheatsheet.html">JavaScript Guide</a>
+        </nav>
+    </header>
+
+    <!-- This introduction explains how the page can be used as a study reference. -->
+    <main class="page-width guide-page">
+        <section class="guide-heading" aria-labelledby="html-guide-title">
+            <p class="eyebrow">BEGINNER LEARNING REFERENCE</p>
+            <h1 id="html-guide-title">HTML Cheat Sheet<span>.</span></h1>
+            <p>HTML gives a web page its structure. These short examples show common elements and attributes that I can use while practicing.</p>
+        </section>
+
+        <!-- Each group collects related HTML examples so they are easier to find later. -->
+        <section class="guide-section" aria-labelledby="html-document-heading">
+            <h2 id="html-document-heading">Document structure</h2>
+            <div class="guide-grid">
+                <article class="guide-card"><h3>1. DOCTYPE</h3><p>Tells the browser to use modern HTML.</p><pre><code>&lt;!DOCTYPE html&gt;</code></pre></article>
+                <article class="guide-card"><h3>2. html and lang</h3><p>The root element contains the page. The <code>lang</code> attribute identifies its language.</p><pre><code>&lt;html lang="en"&gt;...&lt;/html&gt;</code></pre></article>
+                <article class="guide-card"><h3>3. head</h3><p>Holds page information and links to resources such as CSS.</p><pre><code>&lt;head&gt;...&lt;/head&gt;</code></pre></article>
+                <article class="guide-card"><h3>4. meta charset</h3><p>Helps the browser display letters and symbols correctly.</p><pre><code>&lt;meta charset="UTF-8"&gt;</code></pre></article>
+                <article class="guide-card"><h3>5. viewport</h3><p>Lets the page use the device width on phones and tablets.</p><pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre></article>
+                <article class="guide-card"><h3>6. title</h3><p>Sets the text shown in a browser tab.</p><pre><code>&lt;title&gt;My page&lt;/title&gt;</code></pre></article>
+                <article class="guide-card"><h3>22. Complete page</h3><p>This short example combines the document elements into a page that can be saved as an HTML file and opened in a browser.</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Practice page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></article>
+            </div>
+        </section>
+
+        <section class="guide-section" aria-labelledby="html-content-heading">
+            <h2 id="html-content-heading">Text and page sections</h2>
+            <div class="guide-grid">
+                <article class="guide-card"><h3>7. Headings</h3><p>Headings label sections. Use a clear order, starting with one main heading.</p><pre><code>&lt;h1&gt;Page title&lt;/h1&gt;
+&lt;h2&gt;Section title&lt;/h2&gt;</code></pre></article>
+                <article class="guide-card"><h3>8. Paragraph</h3><p>The paragraph element groups a sentence or block of text.</p><pre><code>&lt;p&gt;A short paragraph.&lt;/p&gt;</code></pre></article>
+                <article class="guide-card"><h3>9. Strong and em</h3><p><code>strong</code> marks important text; <code>em</code> adds emphasis.</p><pre><code>&lt;strong&gt;Important&lt;/strong&gt;
+&lt;em&gt;Emphasized&lt;/em&gt;</code></pre></article>
+                <article class="guide-card"><h3>10. Header and footer</h3><p>These semantic elements mark introductory and closing page content.</p><pre><code>&lt;header&gt;...&lt;/header&gt;
+&lt;footer&gt;...&lt;/footer&gt;</code></pre></article>
+                <article class="guide-card"><h3>11. Nav and main</h3><p><code>nav</code> groups navigation links; <code>main</code> holds the page's main content.</p><pre><code>&lt;nav&gt;...&lt;/nav&gt;
+&lt;main&gt;...&lt;/main&gt;</code></pre></article>
+                <article class="guide-card"><h3>12. Section and article</h3><p>A section groups related content. An article is a self-contained item.</p><pre><code>&lt;section&gt;...&lt;/section&gt;
+&lt;article&gt;...&lt;/article&gt;</code></pre></article>
+            </div>
+        </section>
+
+        <section class="guide-section" aria-labelledby="html-links-heading">
+            <h2 id="html-links-heading">Links, lists, images, and data</h2>
+            <div class="guide-grid">
+                <article class="guide-card"><h3>13. Anchor and href</h3><p>An anchor creates a link. The <code>href</code> attribute gives its destination.</p><pre><code>&lt;a href="about.html"&gt;About&lt;/a&gt;</code></pre></article>
+                <article class="guide-card"><h3>14. Image and alt</h3><p>The image element displays a file. Alternative text describes it to visitors who cannot see it.</p><pre><code>&lt;img src="photo.jpg" alt="A garden"&gt;</code></pre></article>
+                <article class="guide-card"><h3>15. Unordered list</h3><p>Use a bulleted list when the order of items does not matter.</p><pre><code>&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+&lt;/ul&gt;</code></pre></article>
+                <article class="guide-card"><h3>16. Ordered list</h3><p>Use a numbered list for steps or items with a sequence.</p><pre><code>&lt;ol&gt;
+  &lt;li&gt;Plan&lt;/li&gt;
+&lt;/ol&gt;</code></pre></article>
+                <article class="guide-card"><h3>17. Tables</h3><p>Tables organize information into rows and columns. Use headings to label each column.</p><pre><code>&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Skill&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre></article>
+                <article class="guide-card"><h3>18. Comments</h3><p>Comments explain code to people reading the file. Browsers do not show them on the page.</p><pre><code>&lt;!-- Explain this section --&gt;</code></pre></article>
+            </div>
+        </section>
+
+        <section class="guide-section" aria-labelledby="html-forms-heading">
+            <h2 id="html-forms-heading">Forms and attributes</h2>
+            <div class="guide-grid">
+                <article class="guide-card"><h3>19. Label and input</h3><p>A label names a form field. Matching <code>for</code> and <code>id</code> values connect them.</p><pre><code>&lt;label for="name"&gt;Name&lt;/label&gt;
+&lt;input id="name" name="name" type="text"&gt;</code></pre></article>
+                <article class="guide-card"><h3>20. Button</h3><p>A button can submit a form or be used for an interaction.</p><pre><code>&lt;button type="button"&gt;Show message&lt;/button&gt;</code></pre></article>
+                <article class="guide-card"><h3>21. Class and id</h3><p>A class can be shared by many elements. An id identifies one element on the page.</p><pre><code>&lt;p class="note" id="first-note"&gt;Text&lt;/p&gt;</code></pre></article>
+            </div>
+        </section>
+
+        <a class="text-link guide-home-link" href="index.html">&larr; Back to home</a>
+    </main>
+
+    <footer class="site-footer page-width">
+        <span>&copy; <span class="current-year">2026</span> Benedict Vencer</span>
+        <span>Portfolio &middot; Bow Valley College</span>
+    </footer>
+</body>
+</html>
