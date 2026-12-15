@@ -52,3 +52,20 @@ if (scoreButton && scoreInput && scoreOutput) {
         }
     });
 }
+
+// Roll the logo when the page loads and repeat after a short pause.
+const portfolioLogo = document.querySelector(".wordmark");
+const reducedMotionSetting = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (portfolioLogo && !reducedMotionSetting.matches) {
+    // The CSS animation removes its class when it finishes so it can run again.
+    portfolioLogo.addEventListener("animationend", function () {
+        portfolioLogo.classList.remove("rolling");
+    });
+
+    // Start once right away, then repeat every four seconds.
+    portfolioLogo.classList.add("rolling");
+    window.setInterval(function () {
+        portfolioLogo.classList.add("rolling");
+    }, 4000);
+}
